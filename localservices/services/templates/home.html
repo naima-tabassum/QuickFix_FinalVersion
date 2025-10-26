@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickFix Provides For You</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            background-color: #eaf6ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            font-size: 20px;
+        }
+
+        /* Menu Bar */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 2px solid #007BFF;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-left,
+        .navbar-right {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #007BFF;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .navbar a:hover {
+            color: #0056b3;
+        }
+
+        /* Content starts below menu */
+        .main-content {
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #007BFF;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 15px 0;
+        }
+
+        a.service-link {
+            font-size: 22px;
+            color: #007BFF;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a.service-link:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu Bar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </div>
+        <div class="navbar-right">
+            <a href="{% url 'logout' %}">Logout</a>
+            <a href="{% url 'cart' %}">🛒 View Selected Services</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h2>QuickFix Provides For You</h2>
+        <h3>Please select a service</h3>
+
+        <ul>
+            {% for service in services %}
+                <li><a class="service-link" href="{% url 'providers_by_service' service.id %}">{{ service.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Your Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            padding: 40px;
+            font-size: 18px;
+        }
+
+        h2 {
+            color: #007BFF;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 20px;
+            display: block;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="time"] {
+            font-size: 16px;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .service-box {
+            background-color: #ffffff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn {
+            padding: 12px 25px;
+            background-color: #28a745;
+            border: none;
+            color: white;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>📋 Confirm Your Address & Preferred Time</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="address">Your Address:</label>
+        <input type="text" name="address" id="address" required>
+
+        {% for provider in cart_items %}
+        <div class="service-box">
+            <strong>{{ provider.name }} ({{ provider.service.name }})</strong><br><br>
+
+            <label for="day_{{ provider.id }}">Choose Day:</label>
+            <input type="date" name="day_{{ provider.id }}" id="day_{{ provider.id }}" required>
+
+            <label for="time_{{ provider.id }}">Choose Time:</label>
+            <input type="time" name="time_{{ provider.id }}" id="time_{{ provider.id }}" required>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="submit-btn">Okay</button>
+    </form>
+
+</body>
+</html>

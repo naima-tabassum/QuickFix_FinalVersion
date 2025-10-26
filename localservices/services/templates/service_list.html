@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickFix - All Services</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h2 style="text-align:center; color:#007BFF;">Welcome to QuickFix</h2>
+
+    <div style="text-align:right; padding:10px;">
+        <a href="{% url 'logout' %}">Logout</a> |
+        <a href="{% url 'cart' %}">🛒 View Selected Services</a>
+    </div>
+
+    <h3 style="padding: 10px;">Choose a Service</h3>
+    <ul>
+        {% for service in services %}
+        <li>
+            <a href="{% url 'providers_by_service' service %}">{{ service }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

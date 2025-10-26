@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickFix - {{ selected_service }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h2 style="text-align:center; color:#007BFF;">QuickFix - {{ selected_service }}</h2>
+
+    <div style="text-align:right; padding:10px;">
+        <a href="{% url 'logout' %}">Logout</a> |
+        <a href="{% url 'cart' %}">🛒 View Selected Services</a> |
+        <a href="{% url 'home' %}">🏠 Back to Services</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Availability</th>
+            <th>Rating</th>
+            <th>Price (৳)</th>
+            <th>Action</th>
+        </tr>
+        {% for provider in providers %}
+        <tr>
+            <td>{{ provider.name }}</td>
+            <td>{{ provider.phone }}</td>
+            <td>{{ provider.email }}</td>
+            <td>{% if provider.available %}✅{% else %}❌{% endif %}</td>
+            <td>{{ provider.rating }}</td>
+            <td>{{ provider.price }}</td>
+            <td>
+                <form method="post" action="{% url 'add_to_cart' provider.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Add</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
